@@ -151,8 +151,26 @@ h1 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .links.grid2 .btn {
+    .links:is(.grid2, .grid23) .btn {
         font-size: 1.1rem;
+    }
+
+    /* Main links: two buttons in the first row, three in the second */
+    .links.grid23 {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .links.grid23 > li {
+        grid-column: span 2;
+    }
+
+    .links.grid23 > li:nth-child(-n + 2) {
+        grid-column: span 3;
+    }
+
+    /* An odd last item takes the full row instead of leaving a gap */
+    .links.grid2 > li:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
     }
 }
 
